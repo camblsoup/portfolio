@@ -178,6 +178,9 @@ importers:
       idb:
         specifier: ^8.0.3
         version: 8.0.4
+      smplr:
+        specifier: ^1.2.1
+        version: 1.2.1
       solid-js:
         specifier: ^1.9.13
         version: 1.9.19
@@ -2078,6 +2081,10 @@ packages:
 
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
+
+  smplr@1.2.1:
+    resolution: {integrity: sha512-PCwi2/hHo65Ar5RBWwxhWK6FzExO/xquiyYwD1WAnPbG/fjluKIMYN5gqsjKTEJ3vOGm40fLVycNxkHn5+OM5w==}
+    engines: {node: '>=14.0.0'}
 
   solid-js@1.9.19:
     resolution: {integrity: sha512-NIrV/6o1FtmrA9iuAAYvnQJZaHrGcaH3LKSVj4kCiZfwqjCtJNDgIgR9XcqYl6KR/Lb3oRx1HrlyswPWR8SRvw==}
@@ -4623,6 +4630,8 @@ snapshots:
   seroval@1.6.12: {}
 
   siginfo@2.0.0: {}
+
+  smplr@1.2.1: {}
 
   solid-js@1.9.19:
     dependencies:

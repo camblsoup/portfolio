@@ -1,4 +1,5 @@
 import { FileManagerApp } from "../../apps/file-manager-app.tsx";
+import { JankoPianoApp } from "../../apps/janko-piano-app.tsx";
 import { NotesApp } from "../../apps/notes-app.tsx";
 import { PaintApp } from "../../apps/paint-app.tsx";
 import { ResetSystem } from "../../apps/reset-system.tsx";
@@ -53,6 +54,20 @@ export const appArr: AppManifest[] = [
       minHeight: 240,
     },
     component: PaintApp,
+  },
+  {
+    id: "apps.piano.camblsoup",
+    name: "Janko Piano",
+    icon: "/file-icons/piano.svg",
+    binaryPath: "/system/apps/janko_piano.app",
+    directoryHandler: true,
+    defaultWindowConfig: {
+      width: 640,
+      height: 350,
+      minWidth: 260,
+      minHeight: 100,
+    },
+    component: JankoPianoApp,
   },
   {
     id: "system.reset.camblsoup",
