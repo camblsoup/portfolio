@@ -215,13 +215,9 @@ textarea {
 .janko-loading {
     position: absolute;
     inset: 0;
-    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.85);
-    color: #222;
-    font-weight: 600;
 }
 
 .janko-row {

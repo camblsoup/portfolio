@@ -276,52 +276,59 @@ export function JankoPianoApp({ bridge }: AppComponentProps)
   });
 
   return (
-    <div
-      class="janko-keyboard"
-      aria-busy={!isLoaded()}
-      style={{
-        "--keys-per-row": KEYBOARD_ROWS[0]?.length || 12,
-        "--total-rows": KEYBOARD_ROWS.length,
-      }}
-    >
-      <For each={KEYBOARD_ROWS}>
-        {(row, rowIndex) => (
-          <div
-            class="janko-row"
-            style={{ "--row-index": rowIndex() }}
-          >
-            <For each={row}>
-              {(key) => (
-                <div
-                  class="janko-key"
-                  classList={{
-                    active: activeNotes[key.code] || (pointerActiveNotes[key.code] ?? 0) > 0,
-                    sharp: key.isSharp,
-                  }}
-                  onPointerDown={(event) => handlePointerDown(event, key)}
-                  onPointerEnter={(event) =>
-                  {
-                    if (pointerNotes.has(event.pointerId))
-                    {
-                      startPointerNote(key, event.pointerId);
-                    }
-                  }}
-                >
-                  <Show when={key.note !== "Sustain" && (activeNotes[key.code] || (pointerActiveNotes[key.code] ?? 0) > 0)}>
-                    <span class="note-name">{key.note}</span>
-                  </Show>
-                  <span class="key-label">{key.label}</span>
-                </div>
-              )}
-            </For>
-          </div>
-        )}
-      </For>
-      <Show when={!isLoaded()}>
+    <Show
+      when={isLoaded()}
+      fallback={
         <div class="janko-loading" role="status">
           Loading piano…
         </div>
-      </Show>
-    </div>
+      }
+    >
+      <div
+        class="janko-keyboard"
+        aria-busy={!isLoaded()}
+        style={{
+          "--keys-per-row": KEYBOARD_ROWS[0]?.length || 12,
+          "--total-rows": KEYBOARD_ROWS.length,
+        }}
+      >
+        <For each={KEYBOARD_ROWS}>
+          {(row, rowIndex) => (
+            <div
+              class="janko-row"
+              style={{ "--row-index": rowIndex() }}
+            >
+              <For each={row}>
+                {(key) => (
+                  <div
+                    class="janko-key"
+                    classList={{
+                      active: activeNotes[key.code] || (pointerActiveNotes[key.code] ?? 0) > 0,
+                      sharp: key.isSharp,
+                    }}
+                    onPointerDown={(event) => handlePointerDown(event, key)}
+                    onPointerEnter={(event) =>
+                    {
+                      if (pointerNotes.has(event.pointerId))
+                      {
+                        startPointerNote(key, event.pointerId);
+                      }
+                    }}
+                  >
+                    <Show
+                      when={key.note !== "Sustain"
+                        && (activeNotes[key.code] || (pointerActiveNotes[key.code] ?? 0) > 0)}
+                    >
+                      <span class="note-name">{key.note}</span>
+                    </Show>
+                    <span class="key-label">{key.label}</span>
+                  </div>
+                )}
+              </For>
+            </div>
+          )}
+        </For>
+      </div>
+    </Show>
   );
 }
